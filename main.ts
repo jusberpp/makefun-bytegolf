@@ -1,0 +1,1 @@
+import{readdirSync,readFileSync,writeFileSync,mkdirSync}from"fs";const f=readdirSync("/input")[0];mkdirSync("/output",{recursive:true});const s=readFileSync("/input/"+f,"utf8");writeFileSync("/output/"+f.replace(/\.in$/,".out"),s.split("\n").map(l=>[...l].map((c,i,a)=>i%2?a[i-1]:a[i+1]??c).join("")).join("\n"));
